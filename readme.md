@@ -191,19 +191,21 @@ Style guide: [airbnb javascript styles](https://github.com/airbnb/javascript) / 
 
 前端框架基于 Vue 3.x，利用其高效的响应式系统与组合式API管理复杂状态。为提升开发效率，将采用[`vue-leaflet`](https://github.com/Maxel01/vue-leaflet)组件库，它将 Leaflet 功能封装为声明式Vue组件，使地图开发能结合 Vue 的组件化范式，从而简化代码并增强可维护性。
 
-## 部署
+## 部署流程
 
 1. **代码提交与检查**
     - **触发条件**：开发人员推送代码或发起合并请求。
     - **执行动作**：
-        - 安装依赖（`pnpm ci`）。
+        - 提交前本地会先跑一次 `ci` 通过后才能推送正确的代码到仓库（`pnpm run prepare`）
+        - 安装依赖（`pnpm install`）。
         - 代码风格检查（`pnpm run lint`）。
-        - 类型检查（`pnpm run type-check`）。
     - **通过标准**：无报错，无严重警告。
 2. **构建与测试**
     - **触发条件**：代码检查通过。
     - **执行动作**：
-        - 执行生产环境构建（`pnpm run build`）。
+        - 开发环境 打包命令 `pnpm run build:dev`
+        - 测试环境 打包命令 `pnpm run build:test`
+        - 生产环境 打包命令 `pnpm run build:prod`
     - **产出物**：生成 `dist` 目录。
 3. **部署**
     - 说明：此阶段的具体执行逻辑（Docker 构建）取决于具体项目的服务器环境。
