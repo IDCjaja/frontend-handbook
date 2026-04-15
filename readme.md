@@ -4,10 +4,10 @@
 
 #### 底层技术栈
 
-> Vue 3.x + Typesript + TailwindCss
+> Vue 3.x + Typescript + UnoCss
 >
 
-Vue 3.x 结合 Vite 实现轻量，高效开发，并通过 TypeScript 与 TailwindCSS 确保代码的类型安全与设计一致性
+Vue 3.x 结合 Vite 实现轻量，高效开发，并通过 TypeScript 与 UnoCss 确保代码的类型安全与设计一致性
 
 #### 目录划分
 
@@ -171,37 +171,57 @@ Style guide: [airbnb javascript styles](https://github.com/airbnb/javascript) / 
 
 #### 基础组件
 
-为满足不同业务场景的开发需求，针对 Vue 3 技术栈，我们制定了以下两套组件库选型策略：
+为满足不同业务场景的开发需求，针对 Vue3 技术栈，我们制定了以下两套组件库选型策略：
 
 **1. 企业级后台：[Ant Design Vue](https://ant.design/index-cn)**
 
 - **适用场景**：大型、复杂且对标准化要求极高的中后台管理系统。
-- **核心优势**：基于业界标杆 Ant Design 设计体系，采用现代化的 CSS-in-JS 方案。组件库覆盖面广，涵盖绝大多数企业级业务场景，设计风格沉稳、专业，能够有效保证产品体验的一致性与规范性。
+- **核心优势**：基于 Ant Design 设计体系，采用现代化的 CSS-in-JS 方案。组件库覆盖面广，涵盖绝大多数企业级业务场景，设计风格沉稳、专业，能够有效保证产品体验的一致性与规范性。
 
 **2. 现代化轻应用：[NaiveUI](https://www.naiveui.com/en-US/os-theme/docs/introduction)**
 
 - **适用场景**：追求高性能、高灵活性的轻量级或现代 Web 应用。
-- **核心优势**：基于 Vue 3 深度开发，采用 CSS 变量方案，具备极佳的性能表现与极低的上手门槛。其拥有完备的 TypeScript 支持，主题定制能力极其灵活（无需预处理器即可换肤），在保持轻量化的同时覆盖了绝大多数常用组件场景。
+- **核心优势**：基于 Vue 3 深度开发，采用 CSS 变量方案，具备极佳的性能表现与新手友好。其拥有完备的 TypeScript 支持，主题定制能力极其灵活（无需预处理器即可换肤），在保持轻量化的同时覆盖了绝大多数常用组件场景。
 
-#### 地图组件
+#### 可视化组件
 
-为高效构建稳定、可扩展的地理信息系统，并满足二维与2.5D三维可视化需求，本项目确定采用以下技术栈 `Leaflet + CesiumJS + 天地图/高德地图`。
+1. 地图组件
 
-核心架构采用分层设计，以 Leaflet 作为轻量级二维地图引擎，负责基础地图交互与图层管理；同时引入 CesiumJS 作为三维引擎，以支持复杂的 2.5D 场景渲染。地图数据源将整合权威的天地图与数据现势性强的商业高德地图，确保地理信息的精确性与丰富度。
+    为高效构建稳定、可扩展的地理信息系统，并满足二维与 2.5D 三维可视化需求，本项目确定采用以下技术栈 `CesiumJS + 天地图/高德地图/mapbox`。
 
-前端框架基于 Vue 3.x，利用其高效的响应式系统与组合式API管理复杂状态。为提升开发效率，将采用[`vue-leaflet`](https://github.com/Maxel01/vue-leaflet)组件库，它将 Leaflet 功能封装为声明式Vue组件，使地图开发能结合 Vue 的组件化范式，从而简化代码并增强可维护性。
+    核心架构采用分层设计，引入 CesiumJS 作为三维引擎，以支持复杂的 2.5D 场景渲染。地图数据源将整合底层地图，确保地理信息的精确性与丰富度。
+
+    <aside>
+    ❓
+
+    团队似乎已有基于 Cesium 封装的业务开发框架 **`scditmap`**，可预览[`demo`](http://yzttykj.paas.sc.ctc.com/rd-manage-ui/digitalTwinExample?path=/rd-manage-ui/example/spatial/slope.html)
+
+    </aside>
+
+2. 图表组件
+
+    为构建高性能、多维度且交互丰富的数据可视化系统，并满足从常规报表到大屏监控的多样化展示需求，本项目确定采用以下技术栈 **`ECharts + Vue 3.x`**
+
+3. 大屏缩放策略
+
+    引入第三方插件 [`v-scale-screen`](https://github.com/Alfred-Skyblue/v-scale-screen)
+
 
 ## 部署流程
 
 1. **代码提交与检查**
-    - **触发条件**：开发人员推送代码或发起合并请求。
+    - **触发条件**： pr 通过 approved 添加对应的标签 `run-ci`。
     - **执行动作**：
         - 提交前本地会先跑一次 `ci` 通过后才能推送正确的代码到仓库（`pnpm run prepare`）
         - 安装依赖（`pnpm install`）。
         - 代码风格检查（`pnpm run lint`）。
     - **通过标准**：无报错，无严重警告。
 2. **构建与测试**
-    - **触发条件**：代码检查通过。
+    - 配置环境变量：
+
+        使用 .env.development、 .env. production 和 .env.test 文件来区分不同环境的配置（如API 基础地址），并通过 import.meta. env 在代码中访问。
+
+    - **触发条件**： release 发布版本。
     - **执行动作**：
         - 开发环境 打包命令 `pnpm run build:dev`
         - 测试环境 打包命令 `pnpm run build:test`
@@ -210,5 +230,5 @@ Style guide: [airbnb javascript styles](https://github.com/airbnb/javascript) / 
 3. **部署**
     - 说明：此阶段的具体执行逻辑（Docker 构建）取决于具体项目的服务器环境。
     - **通用要求**：
-        - 必须支持**回滚**机制。
+        - 支持**回滚**机制。
         - 部署成功后，及时通知对应同事。
