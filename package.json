@@ -2,7 +2,7 @@
   "name": "frontend-scaffold",
   "version": "1.0.0",
   "description": "A Vue + TypeScript + Vite scaffold with Docker and CI/CD",
-  "main": "index.js",
+  "main": "create.js",
   "type": "module",
   "bin": {
     "create-scaffold": "./create.js"

@@ -21,7 +21,9 @@ function checkPackageManager(name) {
 async function main() {
   const args = process.argv.slice(2);
   const projectName = args[0] || 'my-app';
-  const targetDir = path.join(process.cwd(), projectName);
+  const targetDir = process.argv[2]
+    ? path.resolve(process.argv[2])
+    : path.join(process.cwd(), projectName);
 
   console.log('📂 当前工作目录:', process.cwd());
   console.log('🎯 目标项目路径:', targetDir);
