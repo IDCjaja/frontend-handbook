@@ -5,8 +5,27 @@ const fs = require('fs-extra');
 const path = require('path');
 
 async function main() {
-  console.log('Welcome to Vue + TypeScript + Vite Scaffold Setup!');
+  // 1. 获取命令行参数
+  const args = process.argv.slice(2);
+  // 核心修改：如果 args[0] 存在则使用它，否则默认为 'my-app'
+  const projectName = args[0] || 'my-app';
 
+  // 2. 定义目标路径
+  const cwd = process.cwd();
+  const targetDir = path.join(cwd, projectName);
+
+  // 3. 检查目录是否已存在
+  if (fs.existsSync(targetDir)) {
+    console.log(`\n❌ 错误: 目录 "${projectName}" 已存在。`);
+    console.log('请删除该目录或换个名字重试。');
+    process.exit(1);
+  }
+
+  console.log('🚀 Welcome to Vue + TypeScript + Vite Scaffold Setup!');
+  // 提示用户当前使用的项目名
+  console.log(`📂 正在准备创建项目: ${projectName}`);
+
+  // 4. 执行交互式问答
   const answers = await inquirer.prompt([
     {
       type: 'confirm',
@@ -34,18 +53,23 @@ async function main() {
     },
   ]);
 
-  console.log('Setting up your project...');
+  console.log('\n⚙️ 正在配置你的项目...');
 
-  // Copy template files
-  const templateDir = path.join(__dirname);
-  const targetDir = process.cwd();
+  // 5. 创建目标目录
+  await fs.ensureDir(targetDir);
 
-  // Assuming the script is run in the cloned repo, but for scaffold, perhaps copy to current dir
-  // For npx makes <repo>, it clones the repo to a temp dir and runs the script
+  // 6. 复制文件
+  const files = await fs.readdir(__dirname);
 
-  // For simplicity, assume we are in the project dir
+  for (const file of files) {
+    if (file !== 'questions.js' && file !== 'node_modules') {
+      const src = path.join(__dirname, file);
+      const dest = path.join(targetDir, file);
+      await fs.copy(src, dest);
+    }
+  }
 
-  // Install dependencies based on answers
+  // 7. 修改 package.json
   const packageJsonPath = path.join(targetDir, 'package.json');
   const packageJson = await fs.readJson(packageJsonPath);
 
@@ -53,7 +77,6 @@ async function main() {
     packageJson.devDependencies['@unocss/core'] = '^0.50.0';
     packageJson.devDependencies['@unocss/preset-uno'] = '^0.50.0';
     packageJson.devDependencies['unocss'] = '^0.50.0';
-    // Also update vite.config.ts to include UnoCSS
   }
 
   if (answers.vueRouter) {
@@ -67,32 +90,45 @@ async function main() {
   if (answers.autoImport) {
     packageJson.devDependencies['unplugin-auto-import'] = '^0.16.0';
     packageJson.devDependencies['unplugin-vue-components'] = '^0.24.0';
-    // Update vite.config.ts
   }
 
-  // Update vite.config.ts
+  await fs.writeJson(packageJsonPath, packageJson, { spaces: 2 });
+
+  // 8. 修改 vite.config.ts
   const viteConfigPath = path.join(targetDir, 'vite.config.ts');
   let viteConfig = await fs.readFile(viteConfigPath, 'utf-8');
 
+  let importStatements = "import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'";
+  let pluginsArray = "plugins: [vue()]";
+
   if (answers.unocss) {
-    viteConfig = viteConfig.replace(
-      "import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\n\n// https://vitejs.dev/config/\nexport default defineConfig({\n  plugins: [vue()],\n})",
-      "import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport UnoCSS from 'unocss/vite'\n\n// https://vitejs.dev/config/\nexport default defineConfig({\n  plugins: [vue(), UnoCSS()],\n})"
-    );
+    importStatements += "\nimport UnoCSS from 'unocss/vite'";
+    pluginsArray = pluginsArray.replace("plugins: [vue()]", "plugins: [vue(), UnoCSS()]");
   }
 
   if (answers.autoImport) {
-    viteConfig = viteConfig.replace(
-      "import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'",
-      "import { defineConfig } from 'vite'\nimport vue from '@vitejs/plugin-vue'\nimport AutoImport from 'unplugin-auto-import/vite'\nimport Components from 'unplugin-vue-components/vite'"
-    );
-    viteConfig = viteConfig.replace(
-      "export default defineConfig({\n  plugins: [vue()],\n})",
-      "export default defineConfig({\n  plugins: [\n    vue(),\n    AutoImport({\n      imports: ['vue'],\n      dts: 'src/auto-imports.d.ts',\n    }),\n    Components({\n      dts: 'src/components.d.ts',\n    }),\n  ],\n})"
+    importStatements += "\nimport AutoImport from 'unplugin-auto-import/vite'\nimport Components from 'unplugin-vue-components/vite'";
+    pluginsArray = pluginsArray.replace(
+      "plugins: [vue()]",
+      `plugins: [\n    vue(),\n    AutoImport({\n      imports: ['vue'],\n      dts: 'src/auto-imports.d.ts',\n    }),\n    Components({\n      dts: 'src/components.d.ts',\n    }),\n  ]`
     );
   }
 
-  await fs.writeFile(viteConfigPath, viteConfig);
+  let finalConfig = viteConfig
+    .replace(/import \{ defineConfig \} from 'vite'[\s\S]*?import vue from '@vitejs\/plugin-vue'/, importStatements)
+    .replace(/export default defineConfig\(\{[\s\S]*?plugins: \[vue\(\)\],[\s\S]*?\}\)/, `export default defineConfig({\n  ${pluginsArray},\n})`);
+
+  if (answers.unocss && !answers.autoImport) {
+     finalConfig = finalConfig.replace("plugins: [vue()]", "plugins: [vue(), UnoCSS()]");
+  }
+
+  await fs.writeFile(viteConfigPath, finalConfig);
+
+  console.log(`\n🎉 成功! 项目 "${projectName}" 已创建。`);
+  console.log(`\n👉 接下来请执行:`);
+  console.log(`   cd ${projectName}`);
+  console.log(`   pnpm install`);
+  console.log(`   pnpm run dev`);
 }
 
 main().catch(console.error);
