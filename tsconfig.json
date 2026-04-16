@@ -16,6 +16,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"],
+  "include": ["template/common/src/**/*.ts", "template/common/src/**/*.d.ts", "template/common/src/**/*.tsx", "template/common/src/**/*.vue"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
