@@ -1,0 +1,41 @@
+{
+  "name": "/* @echo name */",
+  "scripts": {
+    "prepare": "husky install",
+    "commitlint": "commitlint --config .commitlintrc.js --edit"
+  },
+  "dependencies": {
+    "vue": "^3.5.31",
+    // @if pinia
+    "pinia": "^3.0.4"
+    // @endif
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.4.1",
+    "@eslint/js": "^10.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@vue/eslint-config-typescript": "^14.7.0",
+    "@vitejs/plugin-vue": "^6.0.5",
+    "husky": "^9.1.7",
+    "eslint": "^10.1.0",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.8.1",
+    "oxlint": "~1.57.0",
+    "typescript": "~6.0.0",
+    // @if unocss
+    "unocss": "^66.6.8",
+    // @endif
+    // @if lodash-es
+    "lodash-es": "^4.17.21",
+    // @endif
+    // @if sass
+    "autoprefixer": "^10.4.13",
+    "postcss": "^8.4.21",
+    "sass": "^1.58.0",
+    // @endif
+    // @if auto-import
+    "unplugin-auto-import": "^0.13.0",
+    "unplugin-vue-components": "^0.23.0"
+    // @endif
+  }
+}

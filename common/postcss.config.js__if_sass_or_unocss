@@ -1,0 +1,8 @@
+module.exports = {
+  plugins: {
+    // @if unocss
+    unocss: {},
+    // @endif
+    autoprefixer: {},
+  },
+}

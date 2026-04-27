@@ -1,0 +1,51 @@
+version: '1.0'
+stages:
+  - stage:
+    name: Check and build
+    jobs:
+      - job: Check and lint
+        steps:
+          - checkout
+
+          - run: |
+              echo "Setup Node.js environment..."
+              n 20
+              node -v
+              npm -v
+
+          - run: |
+              echo "Install pnpm..."
+              npm install -g pnpm@7.1.0
+              pnpm -v
+
+          - run: |
+              if [ -z "$GITEE_PULL_REQUEST_NUMBER" ]; then
+                echo "Not a Pull Request trigger, skipping checks."
+                exit 0
+              fi
+
+              echo "Fetching labels for PR #$GITEE_PULL_REQUEST_NUMBER..."
+
+              LABELS=$(curl -s -H "Authorization: token $GITEE_TOKEN" \
+                "https://gitee.com/api/v5/repos/${GITEE_NAMESPACE}/${GITEE_REPO}/pulls/$GITEE_PULL_REQUEST_NUMBER" | jq -r '.labels[].name')
+
+              echo "Detected labels: $LABELS"
+
+              if echo "$LABELS" | grep -q "run-ci"; then
+                  echo "Detected 'run-ci' label, starting Lint process..."
+
+                  pnpm install
+                  pnpm run build
+                  pnpm run lint
+
+                  git fetch --depth=20
+
+                  BASE_SHA=$(curl -s -H "Authorization: token $GITEE_TOKEN" "https://gitee.com/api/v5/repos/${GITEE_NAMESPACE}/${GITEE_REPO}/pulls/$GITEE_PULL_REQUEST_NUMBER" | jq -r '.base.sha')
+                  HEAD_SHA=$(curl -s -H "Authorization: token $GITEE_TOKEN" "https://gitee.com/api/v5/repos/${GITEE_NAMESPACE}/${GITEE_REPO}/pulls/$GITEE_PULL_REQUEST_NUMBER" | jq -r '.head.sha')
+
+                  pnpm run commitlint --from $BASE_SHA --to $HEAD_SHA --verbose
+
+              else
+                  echo "::warning file=.gitee/workflows/pr-check.yml,line=1,col=1::'run-ci' label not detected. Please add the label to trigger CI."
+                  exit 101
+              fi
