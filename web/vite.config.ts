@@ -8,8 +8,8 @@ import Components from "unplugin-vue-components/vite";
 // @if ant-design-vue
 import { AntDesignVueResolver } from "unplugin-vue-components/resolvers";
 // @endif
-// @if naive-ui
-import { NaiveUiResolver } from "unplugin-vue-components/resolvers";
+// @if element-plus
+import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 // @endif
 // @endif
 // @if router
@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => {
         // @if ant-design-vue
         resolvers: [AntDesignVueResolver()],
         // @endif
-        // @if naive-ui
-        resolvers: [NaiveUiResolver()],
+        // @if element-plus
+        resolvers: [ElementPlusResolver()],
         // @endif
         dts: ".typings/auto-import.d.ts",
         eslintrc: {
@@ -53,8 +53,8 @@ export default defineConfig(({ mode }) => {
         // @if ant-design-vue
         resolvers: [AntDesignVueResolver()],
         // @endif
-        // @if naive-ui
-        resolvers: [NaiveUiResolver()],
+        // @if element-plus
+        resolvers: [ElementPlusResolver()],
         // @endif
         dts: ".typings/components.d.ts",
         globs: ["src/components/*.{vue,tsx}", "src/components/*/index.{vue,tsx}"],

@@ -50,6 +50,7 @@ export default defineConfigWithVueTs(
     '*.config.js',
     '*.config.mjs',
     '*.config.cjs',
+    '*.config.ts',
     '.typings',
     '**/*.d.ts'
   ]),

@@ -33,7 +33,7 @@ export default [
     message: 'Which basic components do you want?',
     choices: [
       { value: 'ant-design-vue', title: 'Ant Design Vue', selected: true },
-      { value: 'naive-ui', title: 'Naive UI' },
+      { value: 'element-plus', title: 'Element Plus' }
     ]
   },
   {
@@ -42,15 +42,15 @@ export default [
       {
         title: 'UnoCss',
         hint: 'preferred and recommendation',
-        value: 'unocss',
+        value: 'unocss'
       },
       {
         title: 'Sass',
-        value: 'sass',
+        value: 'sass'
       },
       {
-        title: 'None',
-      },
-    ],
-  },
+        title: 'None'
+      }
+    ]
+  }
 ]

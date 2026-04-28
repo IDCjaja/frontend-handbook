@@ -50,8 +50,8 @@
     // @if router
     "vite-plugin-pages": "^0.28.0",
     // @endif
-    // @if naive-ui
-    "naive-ui": "^2.44.1"
+    // @if element-plus
+    "element-plus": "^2.13.7"
     // @endif
   },
   "engines": {

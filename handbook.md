@@ -178,7 +178,7 @@ Style guide: [airbnb javascript styles](https://github.com/airbnb/javascript) / 
 - **适用场景**：大型、复杂且对标准化要求极高的中后台管理系统。
 - **核心优势**：基于 Ant Design 设计体系，采用现代化的 CSS-in-JS 方案。组件库覆盖面广，涵盖绝大多数企业级业务场景，设计风格沉稳、专业，能够有效保证产品体验的一致性与规范性。
 
-**2. 现代化轻应用：[NaiveUI](https://www.naiveui.com/en-US/os-theme/docs/introduction)**
+**2. 现代化轻应用：[ElementPlus](https://element-plus.org/en-US/guide/quickstart)**
 
 - **适用场景**：追求高性能、高灵活性的轻量级或现代 Web 应用。
 - **核心优势**：基于 Vue 3 深度开发，采用 CSS 变量方案，具备极佳的性能表现与新手友好。其拥有完备的 TypeScript 支持，主题定制能力极其灵活（无需预处理器即可换肤），在保持轻量化的同时覆盖了绝大多数常用组件场景。

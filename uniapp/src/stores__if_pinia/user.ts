@@ -1,11 +1,13 @@
-import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
-import { User } from '@/types'
+import { computed, ref } from 'vue'
+
+import type { User } from '@/types'
 
 export const useUserStore = defineStore('user', () => {
-  const user = ref<User>(null)
-  const fullName = computed(() => `${user?.name}${user?.subName}`)
-  function resetUser(newValue) {
+  const user = ref<User | null>(null)
+  const fullName = computed(() => `${user.value?.name}${user.value?.subName}`)
+
+  function resetUser(newValue: User) {
     user.value = newValue
   }
 
