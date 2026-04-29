@@ -2,7 +2,7 @@
   "name": "/* @echo name */",
   "scripts": {
     "prepare": "husky",
-    "commitlint": "commitlint --config .commitlintrc.js --edit"
+    "commitlint": "commitlint --config .commitlintrc.cjs --edit",
   },
   "dependencies": {
     "vue": "^3.5.31",
