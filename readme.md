@@ -7,7 +7,7 @@ This is a Vue + TypeScript + Vite scaffold with Docker and CI/CD configurations.
 Use the following command to create a new project:
 
 ```bash
-npx makes https://gitee.com/idcjaja/frontend-scaffold
+npx makes https://gitee.com/beier_2026/frontend-scaffold.git
 ```
 
 The scaffold will prompt you to choose options for UnoCSS, Vue Router, Lodash, and auto import.
