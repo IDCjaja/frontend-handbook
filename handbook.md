@@ -95,6 +95,7 @@ src/
     refactor: 重构（既不涉及新功能，也不是修复问题）
     chore: 构建工具或者辅助工具的变动
     style: 调整格式
+    other: 其他
     ```
 
 - **Pull Request 格式**
